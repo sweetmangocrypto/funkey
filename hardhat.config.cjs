@@ -1,8 +1,9 @@
-import 'dotenv/config';
+require('dotenv/config');
+require('@nomicfoundation/hardhat-ethers');
 
 const PRIVATE_KEY = process.env.PRIVATE_KEY || '0x0000000000000000000000000000000000000000000000000000000000000000';
 
-export default {
+module.exports = {
   solidity: '0.8.24',
   networks: {
     hyperliquidMainnet: {

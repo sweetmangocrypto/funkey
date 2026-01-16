@@ -101,9 +101,9 @@ function loadContract() {
     contract = new Contract(address, COUNTER_ABI, signer);
     contractSection.style.display = 'block';
     refreshCount();
-    showTxStatus('Contract loaded successfully', 'success');
+    showTxStatus('Protocol link established', 'success');
   } catch (error) {
-    showTxStatus(`Failed to load contract: ${error.message}`, 'error');
+    showTxStatus(`Link failed: ${error.message}`, 'error');
   }
 }
 
@@ -112,14 +112,14 @@ incrementBtn.addEventListener('click', async () => {
   if (!contract) return;
 
   try {
-    showTxStatus('Sending transaction...', 'pending');
+    showTxStatus('Transmitting to network...', 'pending');
     const tx = await contract.increment();
-    showTxStatus('Waiting for confirmation...', 'pending');
+    showTxStatus('Awaiting block confirmation...', 'pending');
     await tx.wait();
-    showTxStatus('Transaction confirmed!', 'success');
+    showTxStatus('Execution complete', 'success');
     refreshCount();
   } catch (error) {
-    showTxStatus(`Transaction failed: ${error.message}`, 'error');
+    showTxStatus(`Execution failed: ${error.message}`, 'error');
   }
 });
 
@@ -128,14 +128,14 @@ decrementBtn.addEventListener('click', async () => {
   if (!contract) return;
 
   try {
-    showTxStatus('Sending transaction...', 'pending');
+    showTxStatus('Transmitting to network...', 'pending');
     const tx = await contract.decrement();
-    showTxStatus('Waiting for confirmation...', 'pending');
+    showTxStatus('Awaiting block confirmation...', 'pending');
     await tx.wait();
-    showTxStatus('Transaction confirmed!', 'success');
+    showTxStatus('Execution complete', 'success');
     refreshCount();
   } catch (error) {
-    showTxStatus(`Transaction failed: ${error.message}`, 'error');
+    showTxStatus(`Execution failed: ${error.message}`, 'error');
   }
 });
 
@@ -145,20 +145,20 @@ setCountBtn.addEventListener('click', async () => {
 
   const newCount = setCountInput.value;
   if (newCount === '') {
-    showTxStatus('Please enter a value', 'error');
+    showTxStatus('Value required', 'error');
     return;
   }
 
   try {
-    showTxStatus('Sending transaction...', 'pending');
+    showTxStatus('Transmitting to network...', 'pending');
     const tx = await contract.setCount(newCount);
-    showTxStatus('Waiting for confirmation...', 'pending');
+    showTxStatus('Awaiting block confirmation...', 'pending');
     await tx.wait();
-    showTxStatus('Transaction confirmed!', 'success');
+    showTxStatus('Execution complete', 'success');
     setCountInput.value = '';
     refreshCount();
   } catch (error) {
-    showTxStatus(`Transaction failed: ${error.message}`, 'error');
+    showTxStatus(`Execution failed: ${error.message}`, 'error');
   }
 });
 
@@ -176,13 +176,13 @@ async function refreshCount() {
 
 function updateWalletUI(connected) {
   if (connected) {
-    walletStatus.textContent = 'Connected';
+    walletStatus.textContent = 'Online';
     walletStatus.className = 'status connected';
     walletAddress.textContent = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
     connectBtn.disabled = true;
     disconnectBtn.disabled = false;
   } else {
-    walletStatus.textContent = 'Not Connected';
+    walletStatus.textContent = 'Offline';
     walletStatus.className = 'status disconnected';
     walletAddress.textContent = '';
     chainInfo.textContent = '';
@@ -197,11 +197,11 @@ async function checkAndSwitchChain() {
     const chainId = Number(network.chainId);
 
     if (chainId === 998) {
-      chainInfo.textContent = 'Chain: Hyperliquid Mainnet';
+      chainInfo.textContent = 'Network: Hyperliquid Mainnet // ID: 998';
     } else if (chainId === 31337) {
-      chainInfo.textContent = 'Chain: Localhost (Hardhat)';
+      chainInfo.textContent = 'Network: Local Node // ID: 31337';
     } else {
-      chainInfo.textContent = `Chain ID: ${chainId} (Not Hyperliquid)`;
+      chainInfo.textContent = `Network: Unknown // ID: ${chainId}`;
     }
   } catch (error) {
     console.error('Chain check error:', error);

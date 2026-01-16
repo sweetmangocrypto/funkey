@@ -3,58 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Funkey - Web3 Demo</title>
+  <title>FUNKEY // Web3 Interface</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Funkey</h1>
-      <p class="subtitle">Web3 Demo on Hyperliquid EVM</p>
+      <p class="subtitle">Hyperliquid EVM Interface</p>
     </header>
 
     <section id="wallet-section" class="card">
-      <h2>Wallet Connection</h2>
+      <h2>System Link</h2>
       <div id="wallet-status" class="status disconnected">
-        Not Connected
+        Offline
       </div>
       <div id="wallet-address" class="address"></div>
       <div id="chain-info" class="chain-info"></div>
       <div class="button-group">
         <button id="connect-metamask" class="btn btn-primary">
-          Connect MetaMask
+          Initialize Connection
         </button>
         <button id="disconnect" class="btn btn-secondary" disabled>
-          Disconnect
+          Terminate
         </button>
       </div>
     </section>
 
     <section id="contract-section" class="card" style="display: none;">
-      <h2>Counter Contract</h2>
+      <h2>Counter Protocol</h2>
       <div class="counter-display">
-        <span class="label">Current Count:</span>
-        <span id="count-value" class="value">-</span>
+        <span class="label">Current Value</span>
+        <span id="count-value" class="value">—</span>
       </div>
       <div class="button-group">
-        <button id="decrement" class="btn btn-secondary">- Decrement</button>
-        <button id="increment" class="btn btn-primary">+ Increment</button>
+        <button id="decrement" class="btn btn-secondary">— Decrease</button>
+        <button id="increment" class="btn btn-primary">+ Increase</button>
       </div>
       <div class="input-group">
-        <input type="number" id="set-count-input" placeholder="Enter new count">
-        <button id="set-count" class="btn btn-secondary">Set Count</button>
+        <input type="number" id="set-count-input" placeholder="Enter value...">
+        <button id="set-count" class="btn btn-secondary">Execute</button>
       </div>
       <div id="tx-status" class="tx-status"></div>
     </section>
 
     <section id="config-section" class="card">
-      <h2>Contract Configuration</h2>
+      <h2>Contract Interface</h2>
       <div class="input-group">
-        <label for="contract-address">Contract Address:</label>
+        <label for="contract-address">Target Address</label>
         <input type="text" id="contract-address" placeholder="0x...">
-        <button id="load-contract" class="btn btn-secondary">Load Contract</button>
+        <button id="load-contract" class="btn btn-secondary">Load</button>
       </div>
-      <p class="hint">Deploy the Counter contract and paste the address above</p>
+      <p class="hint">Deploy Counter contract and input address to establish connection</p>
     </section>
   </div>
 

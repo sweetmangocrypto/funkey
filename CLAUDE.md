@@ -47,6 +47,10 @@ npm run lint:fix               # Auto-fix linting errors
 
 ## Architecture
 
+### Chain IDs
+- Hyperliquid Mainnet/Testnet: `998` (0x3E6)
+- Local Hardhat: `31337`
+
 ### Core Library (`src/`)
 - **src/lib/wallet.js** - `WalletConnection` class for MetaMask and WalletConnect authentication
 - **src/lib/contract.js** - `ContractService` for smart contract read/write operations
